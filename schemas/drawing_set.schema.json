@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yoyoportilla24-cloud/structplan-qa/schemas/drawing_set.schema.json",
+  "title": "StructPlanQA DrawingSet",
+  "description": "Intermediate structured representation of a structural drawing set for deterministic QA checks.",
+  "type": "object",
+  "required": ["project_name", "design_code", "units", "sheets"],
+  "properties": {
+    "project_name": { "type": "string", "minLength": 1 },
+    "design_code": { "type": "string", "minLength": 1 },
+    "units": { "type": "string", "enum": ["SI", "US"] },
+    "sheets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sheet_id", "title", "discipline", "title_block"],
+        "properties": {
+          "sheet_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "discipline": { "type": "string", "minLength": 1 },
+          "title_block": {
+            "type": "object",
+            "properties": {
+              "scale": { "type": ["string", "null"] },
+              "revision": { "type": ["string", "null"] },
+              "date": { "type": ["string", "null"] },
+              "checked_by": { "type": ["string", "null"] }
+            },
+            "additionalProperties": true
+          },
+          "declared_details": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["element_id", "element_group"],
+              "properties": {
+                "element_id": { "type": "string" },
+                "element_group": {
+                  "type": "string",
+                  "enum": ["beams", "columns", "walls", "slabs", "foundations"]
+                },
+                "fc_mpa": { "type": ["number", "null"] },
+                "fy_mpa": { "type": ["number", "null"] }
+              },
+              "additionalProperties": false
+            }
+          },
+          "callouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["element_id", "target_sheet"],
+              "properties": {
+                "element_id": { "type": "string" },
+                "target_sheet": { "type": "string" },
+                "target_detail": { "type": ["string", "null"] }
+              },
+              "additionalProperties": false
+            }
+          },
+          "dimension_chains": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["element_id", "partial_values", "overall_value"],
+              "properties": {
+                "element_id": { "type": "string" },
+                "partial_values": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "number" }
+                },
+                "overall_value": { "type": "number" },
+                "unit": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["element_id", "level_name", "elevation_m"],
+              "properties": {
+                "element_id": { "type": "string" },
+                "level_name": { "type": "string" },
+                "elevation_m": { "type": "number" }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

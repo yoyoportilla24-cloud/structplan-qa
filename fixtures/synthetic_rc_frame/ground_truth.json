@@ -1,0 +1,36 @@
+{
+  "fixture_name": "synthetic_rc_frame",
+  "description": "100% synthetic 3-sheet benchmark with 5 planted defects (one per SPQA rule).",
+  "expected_findings": [
+    {
+      "rule_id": "SPQA-001",
+      "sheet_id": "S-101",
+      "element_id": "SEC-B-ORPHAN",
+      "reason": "References undeclared detail D-99 on sheet S-201."
+    },
+    {
+      "rule_id": "SPQA-002",
+      "sheet_id": "S-101",
+      "element_id": "GRID-Y-CHAIN-BAD",
+      "reason": "Partial dimensions sum to 12.2 m instead of declared 12.5 m."
+    },
+    {
+      "rule_id": "SPQA-003",
+      "sheet_id": "S-101",
+      "element_id": "MAT-BEAMS-PLAN",
+      "reason": "Beam concrete strength fc=21 MPa conflicts with baseline fc=28 MPa on S-001."
+    },
+    {
+      "rule_id": "SPQA-004",
+      "sheet_id": "S-201",
+      "element_id": "TITLE_BLOCK",
+      "reason": "Missing checked_by field in title block."
+    },
+    {
+      "rule_id": "SPQA-005",
+      "sheet_id": "S-201",
+      "element_id": "LVL-L2-SEC",
+      "reason": "Level L2 elevation 3.65 m conflicts with baseline 3.50 m on S-001."
+    }
+  ]
+}

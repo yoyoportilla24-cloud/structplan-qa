@@ -1,0 +1,133 @@
+{
+  "project_name": "Synthetic RC Moment Frame (3-Sheet Benchmark)",
+  "design_code": "ACI 318-19 / ASCE 7-22",
+  "units": "SI",
+  "sheets": [
+    {
+      "sheet_id": "S-001",
+      "title": "General Structural Notes",
+      "discipline": "Structural",
+      "title_block": {
+        "scale": "NTS",
+        "revision": "Rev 1",
+        "date": "2026-12-01",
+        "checked_by": "J.P."
+      },
+      "declared_details": [],
+      "materials": [
+        {
+          "element_id": "MAT-BEAMS-NOTES",
+          "element_group": "beams",
+          "fc_mpa": 28.0,
+          "fy_mpa": 420.0
+        },
+        {
+          "element_id": "MAT-COLS-NOTES",
+          "element_group": "columns",
+          "fc_mpa": 35.0,
+          "fy_mpa": 420.0
+        }
+      ],
+      "callouts": [],
+      "dimension_chains": [],
+      "levels": [
+        {
+          "element_id": "LVL-L2-NOTES",
+          "level_name": "L2",
+          "elevation_m": 3.5
+        },
+        {
+          "element_id": "LVL-ROOF-NOTES",
+          "level_name": "ROOF",
+          "elevation_m": 7.0
+        }
+      ]
+    },
+    {
+      "sheet_id": "S-101",
+      "title": "Level 2 Framing Plan",
+      "discipline": "Structural",
+      "title_block": {
+        "scale": "1:50",
+        "revision": "Rev 1",
+        "date": "2026-12-01",
+        "checked_by": "J.P."
+      },
+      "declared_details": [],
+      "materials": [
+        {
+          "element_id": "MAT-BEAMS-PLAN",
+          "element_group": "beams",
+          "fc_mpa": 21.0,
+          "fy_mpa": 420.0
+        },
+        {
+          "element_id": "MAT-COLS-PLAN",
+          "element_group": "columns",
+          "fc_mpa": 35.0,
+          "fy_mpa": 420.0
+        }
+      ],
+      "callouts": [
+        {
+          "element_id": "SEC-A-CALLOUT",
+          "target_sheet": "S-201",
+          "target_detail": "D-01"
+        },
+        {
+          "element_id": "SEC-B-ORPHAN",
+          "target_sheet": "S-201",
+          "target_detail": "D-99"
+        }
+      ],
+      "dimension_chains": [
+        {
+          "element_id": "GRID-X-CHAIN",
+          "partial_values": [5.0, 5.5, 5.0],
+          "overall_value": 15.5,
+          "unit": "m"
+        },
+        {
+          "element_id": "GRID-Y-CHAIN-BAD",
+          "partial_values": [4.0, 4.2, 4.0],
+          "overall_value": 12.5,
+          "unit": "m"
+        }
+      ],
+      "levels": [
+        {
+          "element_id": "LVL-L2-PLAN",
+          "level_name": "L2",
+          "elevation_m": 3.5
+        }
+      ]
+    },
+    {
+      "sheet_id": "S-201",
+      "title": "Structural Sections & Details",
+      "discipline": "Structural",
+      "title_block": {
+        "scale": "1:20",
+        "revision": "Rev 1",
+        "date": "2026-12-01",
+        "checked_by": ""
+      },
+      "declared_details": ["D-01"],
+      "materials": [],
+      "callouts": [],
+      "dimension_chains": [],
+      "levels": [
+        {
+          "element_id": "LVL-L2-SEC",
+          "level_name": "L2",
+          "elevation_m": 3.65
+        },
+        {
+          "element_id": "LVL-ROOF-SEC",
+          "level_name": "ROOF",
+          "elevation_m": 7.0
+        }
+      ]
+    }
+  ]
+}
